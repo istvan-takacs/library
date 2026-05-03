@@ -1,0 +1,215 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f4f8;
+  --card-bg: #ffffff;
+  --primary: #4a6fa5;
+  --primary-hover: #3a5a8a;
+  --danger: #c0392b;
+  --danger-hover: #a93226;
+  --text: #2c3e50;
+  --text-light: #7f8c8d;
+  --border: #dde1e7;
+  --read: #27ae60;
+  --unread: #e67e22;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Header */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+  font-size: 1.6rem;
+}
+
+#new-book-btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid white;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+#new-book-btn:hover {
+  background: white;
+  color: var(--primary);
+}
+
+/* Main / Grid */
+
+main {
+  padding: 2rem;
+}
+
+#library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Book Card */
+
+.book-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.book-card .title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.book-card .author {
+  color: var(--text-light);
+}
+
+.book-card .pages {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.book-card .actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.book-card .actions button {
+  flex: 1;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-read-btn {
+  color: white;
+}
+
+.toggle-read-btn.read {
+  background: var(--read);
+}
+
+.toggle-read-btn.unread {
+  background: var(--unread);
+}
+
+.remove-btn {
+  background: var(--danger);
+  color: white;
+}
+
+.remove-btn:hover {
+  background: var(--danger-hover);
+}
+
+/* Dialog / Modal */
+
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+dialog h2 {
+  margin-bottom: 1.2rem;
+}
+
+dialog label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  margin-top: 0.8rem;
+}
+
+dialog input[type="text"],
+dialog input[type="number"] {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.checkbox-group label {
+  margin: 0;
+  font-weight: normal;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.form-buttons button {
+  flex: 1;
+  padding: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.form-buttons button[type="submit"] {
+  background: var(--primary);
+  color: white;
+}
+
+.form-buttons button[type="submit"]:hover {
+  background: var(--primary-hover);
+}
+
+.form-buttons button[type="button"] {
+  background: var(--border);
+  color: var(--text);
+}
