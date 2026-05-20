@@ -1,16 +1,17 @@
 const myLibrary = [];
 
-// Constructor for books with title, author, pages, read, ID
-function Book(title, author, pages, read) {
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-    this.id = crypto.randomUUID()
-}
-
-Book.prototype.markRead = function() {
-    this.read = !this.read;
+// Class notation for book class instead of constructor
+class Book {
+    constructor(title, author, pages, read) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+        this.id = crypto.randomUUID()
+    }
+    markRead() {
+        this.read = !this.read;
+    }
 }
 
 // Add book to library array
@@ -103,10 +104,12 @@ cancelDialogBtn.addEventListener("click", () => {
 })
 
 submitBtn.addEventListener("click", (e) => {
-    const title = document.getElementById("title").value;
-    const author = document.getElementById("author").value;
+    const title = document.getElementById("title").value.trim();
+    const author = document.getElementById("author").value.trim();
     const pages = document.getElementById("pages").value;
     const read = document.getElementById("read").checked;
+
+    if (!title || !author || !pages) return;
 
     dialogWindow.close();
     document.getElementById("book-form").reset();
