@@ -104,18 +104,33 @@ cancelDialogBtn.addEventListener("click", () => {
 })
 
 submitBtn.addEventListener("click", (e) => {
-    const title = document.getElementById("title").value.trim();
-    const author = document.getElementById("author").value.trim();
-    const pages = document.getElementById("pages").value;
-    const read = document.getElementById("read").checked;
+    e.preventDefault();
 
-    if (!title || !author || !pages) return;
+    const title = document.getElementById("title");
+    const author = document.getElementById("author");
+    const pages = document.getElementById("pages");
+    const read = document.getElementById("read");
 
-    dialogWindow.close();
-    document.getElementById("book-form").reset();
-    addBookToLibrary(title, author, pages, read);
+    const fieldArray = [title, author, pages];
+    const errorArray = document.querySelectorAll("form .error");
+    errorArray.forEach(errorSpan => errorSpan.textContent = "");
+
+    let formIsValid = true;
+    for (let i = 0; i < 3; i++) {
+        if (fieldArray[i].validity.valueMissing) {
+            errorArray[i].textContent = `This book must have the following attribute: ${fieldArray[i].name}`;
+            formIsValid = false;
+        } else if (fieldArray[i].validity.rangeUnderflow) { 
+            errorArray[i].textContent = `Pages must be at least ${pages.min}.`;
+            formIsValid = false;
+        }
+    }
+    if (!formIsValid) return;
+
+    addBookToLibrary(title.value.trim(), author.value.trim(), pages.value, read.checked);
     displayBooks(myLibrary);
-    
+    document.getElementById("book-form").reset();
+    dialogWindow.close();
 })
 
 
