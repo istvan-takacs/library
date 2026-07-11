@@ -100,6 +100,8 @@ addNewBookBtn.addEventListener("click", () => {
 })
 
 cancelDialogBtn.addEventListener("click", () => {
+    const errorArray = document.querySelectorAll("form .error");
+    errorArray.forEach(errorSpan => errorSpan.textContent = "");
     dialogWindow.close();
 })
 
